@@ -4,9 +4,9 @@ Website personal Zahran Rizqi, tempat kenalan lebih dekat denganku. Bentuknya ve
 
 ## Mau ganti isi?
 
-- **Cerita dan link sosmed:** `index.html`.
+- **Semua tulisan dan link sosmed:** `index.html`. Nama kaleng dan tulisan di mesin 3D juga diambil dari sana.
 - **Warna kotak tiap cerita:** `--latar` di `index.html`.
-- **Nama, warna, dan gambar kaleng:** `label.js`.
+- **Warna dan gambar kaleng:** `label.js`.
 - **Latar bergerak tiap cerita:** `adegan.js`. Pengaturan geraknya ada di `gaya.css`.
 - **Tulisan ZAHRAN dari kotak-kotak:** `judul.js`.
 - **Mesin dan kaleng 3D:** `mesin3d.js`.

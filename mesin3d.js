@@ -1,6 +1,6 @@
 // Panggung 3D: mesin cerita di layar pertama, lalu satu kaleng besar yang menemani tiap cerita.
 import * as T from './pustaka/three.js';
-import { KALENG, buatLabel } from './label.js';
+import { KALENG, buatLabel, namaKaleng, pasHuruf, teksMesin } from './label.js';
 import { pasangAdegan } from './adegan.js';
 import { pasangJudul } from './judul.js';
 
@@ -44,7 +44,7 @@ export async function nyalakan() {
     return t;
   };
   const label = {};
-  const labelUntuk = (id, skala) => (label[id + skala] ??= tekstur(buatLabel(KALENG[id], skala)));
+  const labelUntuk = (id, skala) => (label[id + skala] ??= tekstur(buatLabel(id, skala)));
   const putar = (titik, n = 64) => new T.LatheGeometry(titik.map(([x, y]) => new T.Vector2(x, y)), n);
 
   const bentukKaleng = {
@@ -132,6 +132,15 @@ export async function nyalakan() {
     else { k.laju = 15 * (semua.indexOf(kini) > semua.indexOf(dari) ? 1 : -1); k.tujuan = kini.id; k.saat = performance.now() + (TENANG.matches ? 0 : 190); }
   }
 
+  // Kalau tulisan di halaman diganti, gambar ulang label dan papan namanya
+  document.addEventListener('teks-berubah', () => {
+    for (const kunciLabel in label) {
+      const [, id, skala] = kunciLabel.match(/^([a-z]+)(.+)$/);
+      label[kunciLabel].image = buatLabel(id, +skala); label[kunciLabel].needsUpdate = true;
+    }
+    mesin.perbarui();
+  });
+
   // ---------- Pencet kaleng di mesin ----------
   const pembidik = new T.Raycaster();
   function bidik(e) {
@@ -145,7 +154,7 @@ export async function nyalakan() {
   function setSorot(id) {
     if (id === sorot) return;
     sorot = id; tempatMesin.style.cursor = id ? 'pointer' : '';
-    if (!jatuh) mesin.tulis(id ? KALENG[id].nama : null);
+    if (!jatuh) mesin.tulis(id ? namaKaleng(id) : null);
   }
   document.querySelectorAll('.sapa nav a').forEach((a) => {
     const id = a.hash.slice(1);
@@ -158,7 +167,7 @@ export async function nyalakan() {
     if (jatuh) return;
     tempatMesin.classList.add('sudah');
     navigator.vibrate?.(18);
-    mesin.tulis('Makasih!'); bunyi('koin');
+    mesin.tulis(teksMesin().dipencet); bunyi('koin');
     if (TENANG.matches) return pergi(id);
     jatuh = { id, t: 0, kena: false };
   }
@@ -330,10 +339,14 @@ export async function nyalakan() {
     // Papan nama menyala
     tambah(new T.ExtrudeGeometry(kotak(T.Shape, 4.62, 1.12, .16, 0, 4.02), { depth: .08, bevelSize: .03, bevelThickness: .03 }), gelap, 0, 0, .92, false);
     const kNama = document.createElement('canvas'); kNama.width = 1536; kNama.height = 352;
-    const gn = kNama.getContext('2d'); gn.fillStyle = '#fff6e2'; gn.beginPath(); gn.roundRect(0, 0, 1536, 352, 44); gn.fill();
-    gn.fillStyle = '#e23a2e'; gn.beginPath(); gn.roundRect(1130, 34, 372, 284, 30); gn.fill();
-    gn.textAlign = 'center'; gn.textBaseline = 'middle'; gn.font = '236px "Dela Gothic One"'; gn.fillText('Zahran', 580, 186, 1040);
-    gn.fillStyle = '#fff6e2'; gn.font = '78px "Dela Gothic One"'; gn.fillText('ザフ', 1316, 128); gn.fillText('ラン', 1316, 232);
+    const gn = kNama.getContext('2d');
+    const tulisPapan = () => {
+      gn.fillStyle = '#fff6e2'; gn.beginPath(); gn.roundRect(0, 0, 1536, 352, 44); gn.fill();
+      gn.fillStyle = '#e23a2e'; gn.beginPath(); gn.roundRect(1130, 34, 372, 284, 30); gn.fill();
+      gn.textAlign = 'center'; gn.textBaseline = 'middle'; pasHuruf(gn, teksMesin().papan, 236, 1040); gn.fillText(teksMesin().papan, 580, 186);
+      gn.fillStyle = '#fff6e2'; gn.font = '78px "Dela Gothic One"'; gn.fillText('ザフ', 1316, 128); gn.fillText('ラン', 1316, 232);
+    };
+    tulisPapan();
     const papanNama = new T.MeshBasicMaterial({ map: tekstur(kNama), transparent: true });
     tambah(new T.PlaneGeometry(4.5, 1.03), papanNama, 0, 4.02, 1.04, false);
     // Lampu kecil yang berlari mengelilingi mesin
@@ -365,11 +378,11 @@ export async function nyalakan() {
         const g = buatKaleng(id, .5); g.scale.setScalar(.76);
         const asal = new T.Vector3(x, lantai + .875, .12); g.position.copy(asal); grup.add(g);
         // Papan nama kaleng, sekaligus tombolnya
-        const rupa = [0, 1, 2].map((n) => tekstur(papanKaleng(KALENG[id].nama, n)));
+        const rupa = [0, 1, 2].map((n) => tekstur(papanKaleng(namaKaleng(id), n)));
         const plat = tambah(new T.PlaneGeometry(1.4, .42), new T.MeshBasicMaterial({ map: rupa[0], transparent: true }), x, lantai - .22, .78, false);
         const bidang = tambah(new T.PlaneGeometry(1.4, 2.22), tembus, x, lantai + .74, 1.0, false);
         bidang.receiveShadow = false; bidang.userData.id = id; sasaran.push(bidang);
-        kaleng[id] = { g, asal, maju: 0, nyala: (n) => { plat.material.map = rupa[n]; plat.scale.setScalar(n ? 1.08 : 1); } };
+        kaleng[id] = { g, asal, maju: 0, rupa, nyala: (n) => { plat.material.map = rupa[n]; plat.scale.setScalar(n ? 1.08 : 1); } };
       }
     });
     // Kaca
@@ -390,10 +403,15 @@ export async function nyalakan() {
       berjalan = !teks;
       gt.fillStyle = '#1d1412'; gt.fillRect(0, 0, 2304, 184);
       gt.fillStyle = teks ? '#5dffa0' : '#ffce2e'; gt.font = '92px "Dela Gothic One"'; gt.textAlign = 'center'; gt.textBaseline = 'middle';
-      if (teks) { tLayar.offset.x = 0; gt.fillText(teks, 384, 98, 700); } else { gt.fillText('Pencet satu kaleng', 600, 98); gt.fillText('いらっしゃいませ', 1720, 98); }
+      if (teks) { tLayar.offset.x = 0; gt.fillText(teks, 384, 98, 700); } else { gt.fillText(teksMesin().layar, 600, 98, 1140); gt.fillText('いらっしゃいませ', 1720, 98); }
       tLayar.needsUpdate = true;
     };
     tulis(null);
+    const perbarui = () => {
+      tulisPapan(); papanNama.map.needsUpdate = true;
+      for (const id in kaleng) kaleng[id].rupa.forEach((t, n) => { t.image = papanKaleng(namaKaleng(id), n); t.needsUpdate = true; });
+      if (berjalan) tulis(null);
+    };
     const terang = new T.Color('#fff3c4'), redup = new T.Color('#8a3a1c');
     let langkah = -1;
     const hidupkan = (kini, dt, diam, sibuk) => {
@@ -424,7 +442,7 @@ export async function nyalakan() {
     for (const x of [-1.9, 1.9]) tambah(new T.BoxGeometry(.8, .3, 1.9), gelap, x, -4.48, -.3);
     const lantai = new T.Mesh(new T.PlaneGeometry(9, 5), new T.MeshBasicMaterial({ map: tekstur(bayangan()), transparent: true, depthWrite: false, opacity: .85 }));
     lantai.rotation.x = -Math.PI / 2; lantai.position.set(0, -4.63, .1); grup.add(lantai);
-    return { grup, kaleng, sasaran, tulis, hidupkan, tutup, tinggi: 10, lebar: 6, dasarBaki: -3.14 };
+    return { grup, kaleng, sasaran, tulis, perbarui, hidupkan, tutup, tinggi: 10, lebar: 6, dasarBaki: -3.14 };
   }
 
   function buatBuih() {
@@ -463,7 +481,7 @@ function papanKaleng(nama, n) {
   g.fillStyle = '#1d1412'; g.beginPath(); g.roundRect(4, 4, 552, 160, 44); g.fill();
   g.fillStyle = ['#2456c9', '#ffce2e', '#2fd070'][n]; g.beginPath(); g.roundRect(14, 14, 532, 140, 36); g.fill();
   g.fillStyle = n ? '#1d1412' : '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  let b = 96; do { g.font = `${b -= 2}px "Dela Gothic One"`; } while (g.measureText(nama).width > 484);
+  pasHuruf(g, nama, 94, 484);
   g.fillText(nama, 280, 88);
   return c;
 }

@@ -1,18 +1,28 @@
-// Gambar label tiap kaleng, digambar dengan canvas. Ubah warna atau gambar di sini.
+// Gambar label tiap kaleng, digambar dengan canvas. Ubah warna atau gambar di sini, namanya ada di index.html.
 const TINTA = '#1a0d0c';
 
 export const KALENG = {
-  belok: { nama: 'Belok', dasar: '#ffce2e', tulisan: '#0c5c39', gambar: belok },
-  sendirian: { nama: 'Sendirian', dasar: '#ff9d3c', tulisan: '#14225f', gambar: sendirian },
-  bengong: { nama: 'Bengong', dasar: '#ff9fc6', tulisan: '#4a1d92', gambar: bengong },
-  rexybraw: { nama: 'Rexybraw', dasar: '#2ad0c0', tulisan: TINTA, gambar: rexybraw },
-  sekarang: { nama: 'Sekarang', dasar: '#fff3df', tulisan: '#b23c08', gambar: sekarang },
-  jepang: { nama: 'Jepang', dasar: '#ffffff', tulisan: '#a81f4c', gambar: jepang },
-  kontak: { nama: 'Senyum', dasar: '#ffce2e', tulisan: '#c9251c', gambar: senyum },
+  belok: { dasar: '#ffce2e', tulisan: '#0c5c39', gambar: belok },
+  sendirian: { dasar: '#ff9d3c', tulisan: '#14225f', gambar: sendirian },
+  bengong: { dasar: '#ff9fc6', tulisan: '#4a1d92', gambar: bengong },
+  rexybraw: { dasar: '#2ad0c0', tulisan: TINTA, gambar: rexybraw },
+  sekarang: { dasar: '#fff3df', tulisan: '#b23c08', gambar: sekarang },
+  jepang: { dasar: '#ffffff', tulisan: '#a81f4c', gambar: jepang },
+  kontak: { dasar: '#ffce2e', tulisan: '#c9251c', gambar: senyum },
 };
 
+// Semua tulisan diambil dari index.html, jadi cukup diganti di satu tempat.
+export const namaKaleng = (id) => document.querySelector(`.sapa nav a[href="#${id}"]`)?.textContent ?? document.getElementById(id).dataset.kaleng;
+export const teksMesin = () => document.getElementById('tempat-mesin').dataset;
+
+// Memasang huruf terbesar yang masih muat di lebar yang tersedia
+export function pasHuruf(g, teks, besar, lebar) {
+  do { g.font = `${besar}px "Dela Gothic One", sans-serif`; besar -= 4; } while (besar > 20 && g.measureText(teks).width > lebar);
+}
+
 // Ukuran label penuh 2048 x 960. Gambar yang sama ada di depan dan belakang kaleng.
-export function buatLabel(k, skala = 1) {
+export function buatLabel(id, skala = 1) {
+  const k = KALENG[id], nama = namaKaleng(id), tulisan = teksMesin();
   const c = document.createElement('canvas');
   c.width = 2048 * skala; c.height = 960 * skala;
   const g = c.getContext('2d');
@@ -22,14 +32,12 @@ export function buatLabel(k, skala = 1) {
     g.save(); g.translate(x, 0);
     g.beginPath(); g.rect(0, 0, 1024, 960); g.clip();
     k.gambar(g, k);
-    // Nama kaleng, mengecil otomatis supaya muat di sisi depan.
-    let besar = 190;
-    do { g.font = `${besar -= 4}px "Dela Gothic One", sans-serif`; } while (g.measureText(k.nama).width > 600);
+    pasHuruf(g, nama, 186, 600);
     g.fillStyle = k.tulisan; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    g.fillText(k.nama, 512, 236);
+    g.fillText(nama, 512, 236);
     g.font = '700 34px "Zen Kaku Gothic New", sans-serif';
-    g.fillText('Zahran Rizqi', 512, 76);
-    g.fillText('Isi bersih: 1 cerita', 512, 914);
+    g.fillText(tulisan.kalengAtas, 512, 76, 640);
+    g.fillText(tulisan.kalengBawah, 512, 914, 640);
     g.restore();
   }
   return c;

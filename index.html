@@ -33,6 +33,7 @@
     <h1><span class="halo">Halo, aku</span> <span class="nama"><canvas id="judul" aria-hidden="true"></canvas><span class="teks">Zahran</span></span></h1>
     <p>Aku ceria, murah senyum, dan suka bantu orang. Tapi aku juga suka banget sendirian wkwkwk.</p>
     <p class="aksi"><button type="button" id="acak" class="tombol utama">Kaleng acak</button> <button type="button" id="suara" class="tombol sepi" aria-pressed="false">Suara mati</button></p>
+    <!-- Tulisan di sini juga jadi nama kaleng di mesin -->
     <nav aria-label="Pilih kaleng cerita">
       <a href="#belok" style="--k:#ffce2e">Belok</a>
       <a href="#sendirian" style="--k:#ff9d3c">Sendirian</a>
@@ -42,7 +43,8 @@
       <a href="#jepang" style="--k:#ffffff">Jepang</a>
     </nav>
   </div>
-  <div class="tempat-mesin" id="tempat-mesin"><p class="petunjuk">Pencet kalengnya</p></div>
+  <!-- Tulisan di mesin 3D: papan nama, layar kecil, layar setelah dipencet, dan tulisan kecil di kaleng -->
+  <div class="tempat-mesin" id="tempat-mesin" data-papan="Zahran" data-layar="Pencet satu kaleng" data-dipencet="Makasih!" data-kaleng-atas="Zahran Rizqi" data-kaleng-bawah="Isi bersih: 1 cerita"><p class="petunjuk">Pencet kalengnya</p></div>
 </section>
 
 <section id="belok" class="bab" style="--latar:#0f5a3a">
@@ -116,7 +118,7 @@
   </div>
 </section>
 
-<section id="kontak" class="bab akhir" style="--latar:#b4361a">
+<section id="kontak" class="bab akhir" data-kaleng="Senyum" style="--latar:#b4361a">
   <div class="tempat"><div></div></div>
   <div class="cerita">
     <h2>Kembaliannya senyum.</h2>
