@@ -4,193 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zahran Rizqi</title>
-<meta name="description" content="Halo, aku Zahran! Ini mesin cerita. Pencet satu kaleng, keluar satu cerita tentang aku.">
-<meta name="theme-color" content="#ffcf1f">
+<meta name="description" content="Halo, aku Zahran! Pencet satu kaleng, keluar satu cerita tentang aku.">
+<meta name="theme-color" content="#c9251c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Zahran Rizqi">
-<meta property="og:description" content="Ini mesin cerita. Pencet satu kaleng, keluar satu cerita tentang aku.">
+<meta property="og:description" content="Pencet satu kaleng, keluar satu cerita tentang aku.">
 <meta property="og:url" content="https://zahranrizqi.vercel.app/">
-<meta property="og:image" content="https://zahranrizqi.vercel.app/gambar-bagikan.png">
+<meta property="og:image" content="https://zahranrizqi.vercel.app/gambar-bagikan.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/mochiy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
+<div class="latar" aria-hidden="true"></div>
+<canvas id="panggung" aria-hidden="true"></canvas>
 
-<!-- Bentuk kaleng, dipakai berulang di bawah -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="kaleng" viewBox="0 0 62 88">
-    <path d="M8 12Q8 6 14 6H48Q54 6 54 12L57 20V74L53 82H9L5 74V20Z" fill="currentColor"/>
-    <path d="M46 6H48Q54 6 54 12L57 20V74L53 82H43V20Z" fill="#2a0f0c" opacity=".2"/>
-    <path d="M12 22h6v50h-6Z" fill="#fff" opacity=".55"/>
-    <ellipse cx="31" cy="7" rx="21" ry="4.5" fill="#d9dde2"/>
-    <ellipse cx="31" cy="6.5" rx="9" ry="2" fill="#8d959e"/>
-    <circle cx="32" cy="47" r="17" fill="#fff"/>
-  </symbol>
-  <symbol class="ikon" id="i-sendirian" viewBox="0 0 62 88"><path d="M32 37a4 4 0 1 0 .1 0M25 58q0-10 7-10q7 0 7 10"/></symbol>
-  <symbol class="ikon" id="i-rexybraw" viewBox="0 0 62 88"><path d="M22 54V40L28 46L32 38L36 46L42 40V54Z"/></symbol>
-  <symbol class="ikon" id="i-jepang" viewBox="0 0 62 88"><path d="M20 55L29 40L32 43L35 40L44 55Z"/></symbol>
-  <symbol class="ikon" id="i-olahraga" viewBox="0 0 62 88"><path d="M22 41V53M26 38V56M38 38V56M42 41V53M26 47H38"/></symbol>
-  <symbol class="ikon" id="i-film" viewBox="0 0 62 88"><path d="M22 39H42V55H22ZM29 43L36 47L29 51Z"/></symbol>
-  <symbol class="ikon" id="i-ramen" viewBox="0 0 62 88"><path d="M21 46H43Q42 57 32 57Q22 57 21 46ZM28 41q-3-3 0-6M35 41q-3-3 0-6"/></symbol>
-  <symbol class="ikon" id="i-belok" viewBox="0 0 62 88"><path d="M27 57V46Q27 41 32 41H41M37 36L42 41L37 46"/></symbol>
-  <symbol class="ikon" id="i-bengong" viewBox="0 0 62 88"><path d="M23 52a5 5 0 0 1 2-9a7 7 0 0 1 13 0a5 5 0 0 1 2 9Z"/></symbol>
-  <symbol class="ikon" id="i-cita" viewBox="0 0 62 88"><path d="M20 44L32 38L44 44L32 50ZM25 47V54Q32 58 39 54V47"/></symbol>
-</svg>
-
-<header class="atas">
-  <div class="sapa">
-    <h1>Halo, aku Zahran!</h1>
-    <p>Aku ceria, murah senyum, dan suka bantu orang. Tapi aku juga suka banget sendirian wkwkwk.</p>
-    <p>Nah, ini mesin cerita. Pencet satu kaleng, keluar satu cerita tentang aku.</p>
-  </div>
-
-  <!-- Cara mengubah cerita kaleng: ganti isi data-judul, data-teks, dan data-ke (bagian yang dituju) -->
-  <div class="mesin">
-    <p class="papan">Zahran Rizqi</p>
-    <div class="rak" role="group" aria-label="Pilih kaleng cerita">
-      <button type="button" style="--k:#1b7fd1" aria-pressed="true" data-ke="#sendirian" data-judul="Aku suka sendirian" data-teks="Ke mall sendiri, nonton sendiri. Pernah juga ke IMAX sendirian, terus bingung pintu masuk mallnya di mana."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-sendirian"/></svg><span>Sendirian</span></button>
-      <button type="button" style="--k:#18a999" aria-pressed="false" data-ke="#rexybraw" data-judul="Lahir dari Growtopia" data-teks="Aku cuma butuh username, terus tiba-tiba kepikiran: rexybraw. Eh, kepakai sampai sekarang."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-rexybraw"/></svg><span>Rexybraw</span></button>
-      <button type="button" style="--k:#f58fae" aria-pressed="false" data-ke="#favorit" data-judul="Kenapa Jepang?" data-teks="Orangnya kelihatan sopan, humble, dan saling tolong. Ditambah sakura, salju, sama Gunung Fuji."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-jepang"/></svg><span>Jepang</span></button>
-      <button type="button" style="--k:#5b3fa8" aria-pressed="false" data-ke="#sekarang" data-judul="Angkat beban dan lari" data-teks="Itu dua olahraga yang aku suka. Salah satu cita-citaku memang simpel: sehat."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-olahraga"/></svg><span>Olahraga</span></button>
-      <button type="button" style="--k:#141414" aria-pressed="false" data-ke="#favorit" data-judul="Film favoritku" data-teks="Drawing Closer. Iya, yang bikin cerita horor ini film favoritnya itu wkwkwk."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-film"/></svg><span>Film</span></button>
-      <button type="button" style="--k:#f07d16" aria-pressed="false" data-ke="#favorit" data-judul="Ramen atau sushi?" data-teks="Dua-duanya. Jangan suruh aku milih."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-ramen"/></svg><span>Ramen</span></button>
-      <button type="button" style="--k:#2f9e44" aria-pressed="false" data-ke="#belok" data-judul="Rencana yang belok" data-teks="Maunya masuk SMA, malah masuk SMK jurusan bisnis retail. Justru di situ aku ketemu jati diri."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-belok"/></svg><span>Belok</span></button>
-      <button type="button" style="--k:#8a5a34" aria-pressed="false" data-ke="#sendirian" data-judul="Aku nggak ngelamun" data-teks="Kalau aku kelihatan bengong, itu aku lagi ngerangkai animasi di kepala. Lengkap sama scene-nya."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-bengong"/></svg><span>Bengong</span></button>
-      <button type="button" style="--k:#c2255c" aria-pressed="false" data-ke="#belok" data-judul="Yang aku kejar" data-teks="Kuliah. Sarjana dulu, terus amin amin magister, sampai doktor."><svg aria-hidden="true"><use href="#kaleng"/><use href="#i-cita"/></svg><span>Cita-cita</span></button>
-    </div>
-    <div class="bawah">
-      <button type="button" class="koin" id="acak" hidden><i aria-hidden="true"></i>Pilihin dong</button>
-      <p class="hitung" id="hitung"></p>
-    </div>
-    <div class="laci">
-      <svg class="jatuh" id="jatuh" style="--k:#1b7fd1" aria-hidden="true"><use href="#kaleng"/><use href="#i-sendirian"/></svg>
-      <div aria-live="polite">
-        <h2 id="judul">Aku suka sendirian</h2>
-        <p id="teks">Ke mall sendiri, nonton sendiri. Pernah juga ke IMAX sendirian, terus bingung pintu masuk mallnya di mana.</p>
-      </div>
-      <a id="ke" href="#sendirian">Baca lengkapnya</a>
-    </div>
-  </div>
+<header class="kepala">
+  <a href="#mesin">Zahran Rizqi</a>
+  <a href="#kontak">Sapa aku</a>
 </header>
 
 <main>
 
-<section id="belok" class="belok">
-  <div class="isi dua">
-    <div>
-      <h2>Dua kali rencanaku belok</h2>
-      <p>Kelas 9 SMP, rencanaku jelas: masuk SMA, soalnya aku suka matematika. Ternyata kandas. Aku malah masuk SMK, jurusan bisnis retail, yang sama sekali nggak ada di rencana wkwkwk.</p>
-      <p>Tapi justru di situ aku ketemu jati diri. Aku ternyata emang suka berbisnis, jualan, dan menghasilkan uang.</p>
-      <p>Waktu SMK aku selalu bilang ke teman-teman: aku nggak mau langsung kerja, harus langsung kuliah. Aku coba SNBP, SNBT, sampai mandiri. Nggak ada yang tembus. Aku udah lakuin yang terbaik, tapi Tuhan punya rencana lain.</p>
-      <p>Jadi sekarang aku kerja dulu, dan aku bersyukur. Aku jadi tahu susahnya nyari duit, dan bangga karena bisa memenuhi kebutuhan hidupku sendiri.</p>
-    </div>
-    <figure class="rambu">
-      <svg viewBox="0 0 320 400" role="img" aria-label="Rambu jalan dengan tiga papan: rencana SMA belok ke SMK, rencana kuliah belok ke kerja dulu, dan berikutnya kuliah.">
-        <ellipse cx="160" cy="386" rx="92" ry="12" fill="#0d4a80"/>
-        <path d="M150 20h20v366h-20Z" fill="#dfe6ec"/><path d="M162 20h8v366h-8Z" fill="#aebbc6"/>
-        <path d="M22 44H254L298 88L254 132H22Z" fill="#fff8e4"/><path d="M22 124H262L254 132H22Z" fill="#d9c998"/>
-        <path d="M298 156H66L22 200L66 244H298Z" fill="#fff8e4"/><path d="M58 236H298V244H66Z" fill="#d9c998"/>
-        <path d="M22 268H254L298 312L254 356H22Z" fill="#ffcf1f"/><path d="M22 348H262L254 356H22Z" fill="#c99a00"/>
-        <g font-family="M PLUS Rounded 1c, sans-serif" font-weight="800" fill="#2a0f0c">
-          <text x="42" y="78" font-size="18" text-decoration="line-through">SMA</text><text x="42" y="112" font-size="30">SMK</text>
-          <text x="78" y="190" font-size="18" text-decoration="line-through">Langsung kuliah</text><text x="78" y="224" font-size="30">Kerja dulu</text>
-          <text x="42" y="302" font-size="18">Berikutnya</text><text x="42" y="336" font-size="30">Kuliah!</text>
-        </g>
-      </svg>
-    </figure>
-    <p class="besar">Kuliahnya masih aku kejar. Sarjana, terus amin amin magister, sampai doktor. Aku pengen tahu banyak hal, bikin orang tua bangga, dan bisa bantu banyak orang yang lagi kesusahan.</p>
+<section id="mesin" class="awal" style="--latar:#c9251c">
+  <div class="sapa">
+    <h1>Halo, aku Zahran.</h1>
+    <p>Aku ceria, murah senyum, dan suka bantu orang. Tapi aku juga suka banget sendirian wkwkwk.</p>
+    <nav aria-label="Pilih kaleng cerita">
+      <a href="#belok" style="--k:#ffce2e">Belok</a>
+      <a href="#sendirian" style="--k:#ff9d3c">Sendirian</a>
+      <a href="#bengong" style="--k:#ff9fc6">Bengong</a>
+      <a href="#rexybraw" style="--k:#2ad0c0">Rexybraw</a>
+      <a href="#sekarang" style="--k:#fff3df">Sekarang</a>
+      <a href="#jepang" style="--k:#ffffff">Jepang</a>
+    </nav>
+  </div>
+  <div class="tempat-mesin" id="tempat-mesin"><p class="petunjuk">Pencet satu kaleng</p></div>
+</section>
+
+<section id="belok" class="bab" style="--latar:#0c6b42">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Dua kali rencanaku belok</h2>
+    <p>Kelas 9 SMP, rencanaku jelas: masuk SMA, soalnya aku suka matematika. Ternyata kandas. Aku malah masuk SMK, jurusan bisnis retail, yang sama sekali nggak ada di rencana.</p>
+    <p>Tapi justru di situ aku ketemu jati diri. Aku ternyata emang suka berbisnis, jualan, dan menghasilkan uang.</p>
+    <p>Waktu SMK aku selalu bilang ke teman-teman: aku nggak mau langsung kerja, harus langsung kuliah. Aku coba SNBP, SNBT, sampai mandiri. Nggak ada yang tembus. Aku udah lakuin yang terbaik, tapi Tuhan punya rencana lain.</p>
+    <p>Jadi sekarang aku kerja dulu, dan aku bersyukur. Aku jadi tahu susahnya nyari duit, dan bangga karena bisa memenuhi kebutuhan hidupku sendiri.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Kuliahnya masih aku kejar. Sarjana, terus amin amin magister, sampai doktor. Aku pengen bikin orang tua bangga dan bisa bantu banyak orang.</p>
   </div>
 </section>
 
-<section id="sendirian" class="sendirian">
-  <svg class="imax" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Satu orang duduk sendirian di depan layar bioskop raksasa bergambar gurun pasir.">
-    <rect width="1200" height="520" fill="#1a0c1f"/>
-    <path d="M150 20L1050 20L1010 330L190 330Z" fill="#f6a13a"/>
-    <circle cx="760" cy="120" r="46" fill="#ffe9b0"/>
-    <path d="M178 238C330 170 420 210 560 236S860 170 1022 236L1010 330L190 330Z" fill="#d9691e"/>
-    <path d="M184 284C360 226 520 300 680 270S900 240 1016 282L1010 330L190 330Z" fill="#a8431a"/>
-    <path d="M190 330L1010 330L1180 520L20 520Z" fill="#f6a13a" opacity=".12"/>
-    <g fill="#3a1a3d"><path d="M0 440h1200v80H0Z"/><path d="M60 400q0-18 18-18h64q18 0 18 18v60H60ZM190 400q0-18 18-18h64q18 0 18 18v60H190ZM320 400q0-18 18-18h64q18 0 18 18v60H320ZM450 400q0-18 18-18h64q18 0 18 18v60H450ZM580 400q0-18 18-18h64q18 0 18 18v60H580ZM710 400q0-18 18-18h64q18 0 18 18v60H710ZM840 400q0-18 18-18h64q18 0 18 18v60H840ZM970 400q0-18 18-18h64q18 0 18 18v60H970ZM1100 400q0-18 18-18h64q18 0 18 18v60H1100Z"/></g>
-    <path d="M582 392q4-34 48-34t48 34Z" fill="#1b7fd1"/><circle cx="630" cy="334" r="27" fill="#0b0508"/>
-    <path d="M580 400q0-18 18-18h64q18 0 18 18v60H580Z" fill="#542a58"/>
-    <path d="M0 460h1200v60H0Z" fill="#241028"/>
-  </svg>
-  <div class="isi dua">
-    <div>
-      <h2>Aku suka sendirian</h2>
-      <p>Ke mall sendiri, nonton sendiri. Yang paling aku ingat waktu nonton Dune: Part Three di IMAX Mall Kelapa Gading. Aku pilih di sana karena layarnya guede banget.</p>
-      <p>Sampai mallnya, aku bingung banget masuknya lewat mana. Berkat analisis aku, berhasil juga wkwkwk. Terus nanya satpam bioskopnya di mana, ambil popcorn, dan langsung duduk manis.</p>
-    </div>
-    <div class="kartu">
-      <h3>Kalau aku bengong, tenang</h3>
-      <p>Aku nggak ngelamun. Aku lagi ngerangkai animasi di kepala: mikirin scene-nya, sampai sudut pandang orang lain ke aku. Intinya gitu deh wkwkwk.</p>
-    </div>
+<section id="sendirian" class="bab balik" style="--latar:#1b3fae">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Aku suka sendirian</h2>
+    <p>Ke mall sendiri, nonton sendiri. Yang paling aku ingat waktu nonton Dune: Part Three di IMAX Mall Kelapa Gading. Aku pilih di sana karena layarnya guede banget.</p>
+    <p>Sampai mallnya, aku bingung banget masuknya lewat mana. Berkat analisis aku, berhasil juga wkwkwk. Terus nanya satpam bioskopnya di mana, ambil popcorn, dan langsung duduk manis.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Film favoritku justru Drawing Closer. Iya, yang bikin cerita horor ini film favoritnya itu.</p>
   </div>
 </section>
 
-<section id="rexybraw" class="rexy">
-  <div class="isi dua">
-    <svg class="kalengbesar" viewBox="0 0 62 88" style="--k:#0c7f73" aria-hidden="true"><use href="#kaleng"/><path d="M20 56V38L27 45L32 35L37 45L44 38V56Z" fill="#ffcf1f" stroke="#2a0f0c" stroke-width="2.4" stroke-linejoin="round"/></svg>
-    <div>
-      <h2>Kenalin, Rexybraw</h2>
-      <p>Namanya lahir waktu aku mau mulai main Growtopia. Aku butuh username, terus entah kenapa tiba-tiba kepikiran aja: rexybraw.</p>
-      <p>Sekarang itu nama yang aku pakai di Roblox dan buat konten. Aku lagi bikin series cerita horor. Kenapa horor? Soalnya menurutku peminatnya di Indonesia lumayan tinggi wkwkwk.</p>
-      <p><a class="tombol" href="https://www.tiktok.com/@rexybraw" target="_blank" rel="noopener">Tonton di TikTok</a></p>
-    </div>
+<section id="bengong" class="bab" style="--latar:#5a2aa8">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Kalau aku bengong, tenang</h2>
+    <p>Aku nggak ngelamun. Aku lagi ngerangkai animasi di kepala, lengkap sama scene-nya.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Kadang yang aku bayangin itu sudut pandang orang lain ke aku. Intinya gitu deh wkwkwk.</p>
   </div>
 </section>
 
-<section id="sekarang" class="sekarang">
-  <div class="isi">
+<section id="rexybraw" class="bab balik" style="--latar:#0a615c">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Kenalin, Rexybraw</h2>
+    <p>Namanya lahir waktu aku mau mulai main Growtopia. Aku butuh username, terus entah kenapa tiba-tiba kepikiran aja: rexybraw.</p>
+    <p>Sekarang itu nama yang aku pakai di Roblox dan buat konten. Aku lagi bikin series cerita horor.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Kenapa horor? Soalnya menurutku peminatnya di Indonesia lumayan tinggi wkwkwk.</p>
+    <p><a class="tombol" href="https://www.tiktok.com/@rexybraw" target="_blank" rel="noopener">Tonton di TikTok</a></p>
+  </div>
+</section>
+
+<section id="sekarang" class="bab" style="--latar:#b23c08">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
     <h2>Sekarang lagi ngapain?</h2>
-    <ul class="struk">
-      <li><b>Kerja</b><span>Di distributor laptop. Kebanyakan yang aku tahu soal laptop dan teknologi, aku belajar dari sana.</span></li>
-      <li><b>Ngulik AI</b><span>Buat bantu aku bikin series cerita horor. Aku emang suka nyobain hal baru.</span></li>
-      <li><b>Olahraga</b><span>Angkat beban dan lari.</span></li>
-      <li><b>Ngejar kuliah</b><span>Belum selesai, jadi belum aku coret.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section id="favorit" class="favorit">
-  <div class="isi dua">
-    <div>
-      <h2>Kenapa aku suka Jepang</h2>
-      <p>Budayanya kelihatan sopan. Orang-orangnya humble, menghargai sesama, dan saling tolong-menolong. Aku juga suka suasananya: sakura, salju, Gunung Fuji, Tokyo.</p>
-    </div>
     <dl>
-      <div><dt>Film</dt><dd>Drawing Closer</dd></div>
-      <div><dt>Makanan</dt><dd>Sushi dan ramen</dd></div>
-      <div><dt>Kalau santai</dt><dd>Main game, nonton film</dd></div>
+      <dt>Kerja</dt><dd>Di distributor laptop. Kebanyakan yang aku tahu soal laptop dan teknologi, aku belajar dari sana.</dd>
+      <dt>Ngulik AI</dt><dd>Buat bantu aku bikin series cerita horor. Aku emang suka nyobain hal baru.</dd>
+      <dt>Ngejar kuliah</dt><dd>Belum selesai, jadi belum aku coret.</dd>
     </dl>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Aku juga suka angkat beban dan lari. Salah satu cita-citaku memang simpel: sehat.</p>
   </div>
-  <svg class="fuji" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="860" cy="130" r="74" fill="#df2b24"/>
-    <path d="M200 300C380 260 480 130 540 52Q556 38 574 46Q590 38 606 46Q624 38 640 52C700 130 800 260 1000 300Z" fill="#5a6bb0"/>
-    <path d="M540 52Q556 38 574 46Q590 38 606 46Q624 38 640 52C656 73 670 92 684 110L660 102L642 130L616 100L592 138L566 104L542 128L524 100L496 112C512 92 526 71 540 52Z" fill="#fff"/>
-    <path d="M0 262Q150 214 320 254T660 252T960 246T1200 256V300H0Z" fill="#c2255c"/>
-    <g fill="#fff"><circle cx="120" cy="60" r="7"/><circle cx="240" cy="120" r="5"/><circle cx="330" cy="40" r="6"/><circle cx="1010" cy="70" r="6"/><circle cx="1110" cy="140" r="7"/><circle cx="960" cy="190" r="5"/><circle cx="420" cy="110" r="5"/><circle cx="740" cy="36" r="5"/></g>
-  </svg>
 </section>
 
-</main>
+<section id="jepang" class="bab balik" style="--latar:#a81f4c">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Kenapa aku suka Jepang</h2>
+    <p>Budayanya kelihatan sopan. Orang-orangnya humble, menghargai sesama, dan saling tolong-menolong.</p>
+    <p>Aku juga suka suasananya: sakura, salju, Gunung Fuji, Tokyo.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Ramen atau sushi? Dua-duanya. Jangan suruh aku milih.</p>
+  </div>
+</section>
 
-<footer id="kontak">
-  <div class="isi">
+<section id="kontak" class="bab akhir" style="--latar:#c9251c">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
     <h2>Kembaliannya senyum.</h2>
     <p>Semoga habis dari sini kamu senang, ketawa, dan semangat lagi. Kalau rencanamu lagi belok, aku juga pernah. Dua kali malah wkwkwk.</p>
-    <nav aria-label="Sosial media">
+    <p class="sosmed">
       <a class="tombol" href="https://www.tiktok.com/@rexybraw" target="_blank" rel="noopener">TikTok</a>
       <a class="tombol" href="https://www.instagram.com/rexybraw/" target="_blank" rel="noopener">Instagram</a>
       <a class="tombol" href="https://www.roblox.com/share?code=de1b12f90ac8bf45a9a353040eecd5c7&amp;type=Profile" target="_blank" rel="noopener">Roblox</a>
-    </nav>
-    <p class="akhir"><a href="#">Balik ke mesin</a></p>
+    </p>
+    <p><a class="ulang" href="#mesin">Balik ke mesin</a></p>
   </div>
-</footer>
+</section>
 
-<script src="mesin.js" defer></script>
+</main>
+<script src="halaman.js" type="module"></script>
 </body>
 </html>

@@ -1,14 +1,15 @@
 # zahranrizqi
 
-Website personal Zahran Rizqi, tempat kenalan lebih dekat denganku. Bentuknya mesin cerita: pencet satu kaleng, keluar satu cerita.
+Website personal Zahran Rizqi, tempat kenalan lebih dekat denganku. Bentuknya mesin cerita 3D: pencet satu kaleng, keluar satu cerita.
 
 ## Mau ganti isi?
 
-- **Cerita di kaleng:** buka `index.html`, cari `data-judul` dan `data-teks`.
-- **Cerita panjang dan link sosmed:** masih di `index.html`, di bawah bagian mesin.
-- **Warna dan ukuran:** `gaya.css`.
-- **Cara kerja mesinnya:** `mesin.js`.
+- **Cerita dan link sosmed:** `index.html`.
+- **Warna latar tiap cerita:** `--latar` di `index.html`.
+- **Nama, warna, dan gambar kaleng:** `label.js`.
+- **Ukuran dan tata letak:** `gaya.css`.
+- **Gerak mesin dan kaleng 3D:** `mesin3d.js`.
 
-Tidak perlu instal apa pun. Buka `index.html` di browser untuk melihat hasilnya.
+Tidak ada proses build. Untuk melihatnya di laptop, jalankan `python3 -m http.server` di folder ini, lalu buka `http://localhost:8000`.
 
-Font: Mochiy Pop One dan M PLUS Rounded 1c dari Google Fonts (lisensi SIL Open Font License).
+`pustaka/three.js` adalah potongan Three.js 0.180.0 (lisensi MIT), hanya bagian yang dipakai. Font: Dela Gothic One dan Zen Kaku Gothic New dari Google Fonts (lisensi SIL Open Font License).
