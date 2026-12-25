@@ -25,14 +25,23 @@ export function pasangJudul(kanvas, teks, diam) {
     atas = u * 2;
     kanvas.width = u * (kolom + 0.6); kanvas.height = u * 11;
     kanvas.style.width = kanvas.width / dpr + 'px';
+    ubinBiasa = buatUbin(false); ubinKilau = buatUbin(true);
     if (diam) gambar(0, 0);
   }
 
-  function ubin(x, y, s, kilau) {
-    const c = Math.max(1, Math.round(s * 0.08)), d = s - c, t = Math.max(1, Math.round(s * 0.14));
-    g.fillStyle = kilau > 0.5 ? '#fff6b8' : '#ffc414'; g.fillRect(x, y, d, d);
-    g.fillStyle = kilau > 0.1 ? '#ffffff' : '#ffe55c'; g.fillRect(x, y, d, t); g.fillRect(x, y, t, d);
-    g.fillStyle = '#ee9300'; g.fillRect(x, y + d - t, d, t); g.fillRect(x + d - t, y, t, d);
+  // Satu kotak mengilap, digambar sekali lalu dipakai berulang
+  let ubinBiasa, ubinKilau;
+  function buatUbin(kilau) {
+    const c = document.createElement('canvas'); c.width = c.height = u;
+    const k = c.getContext('2d'), d = u * .95, r = u * .2, w = k.createLinearGradient(0, 0, 0, d);
+    w.addColorStop(0, kilau ? '#ffffff' : '#ffe26a'); w.addColorStop(.5, kilau ? '#fff3b0' : '#ffc51f'); w.addColorStop(1, kilau ? '#ffd84a' : '#f59a00');
+    k.fillStyle = w; k.beginPath(); k.roundRect(0, 0, d, d, r); k.fill();
+    k.fillStyle = 'rgba(255,255,255,.6)'; k.beginPath(); k.roundRect(d * .16, d * .12, d * .68, d * .17, d * .09); k.fill();
+    return c;
+  }
+  function ubin(x, y, kilau) {
+    g.drawImage(ubinBiasa, x, y);
+    if (kilau > 0.03) { g.globalAlpha = kilau; g.drawImage(ubinKilau, x, y); g.globalAlpha = 1; }
   }
 
   let mulai = null;
@@ -40,7 +49,8 @@ export function pasangJudul(kanvas, teks, diam) {
     mulai ??= sekarang;
     const t = sekarang - mulai;
     g.clearRect(0, 0, kanvas.width, kanvas.height);
-    const sapu = (t % 4.5) * 26 - 14;
+    const sapu = (t % 3.2) * 24 - 10;
+    const ombak = (k) => (diam || t < 2 ? 0 : -(Math.max(0, Math.sin(t * 2.2 - k.i * 0.2)) ** 6) * u * 0.9);
     for (const k of kotak) {
       if (k.y === -1) { if (t < k.mulai) continue; k.y = -10 * u; }
       if (dt) {
@@ -53,12 +63,12 @@ export function pasangJudul(kanvas, teks, diam) {
       }
     }
     // Sisi bawah supaya hurufnya terasa tebal
-    g.fillStyle = '#7a3b00';
+    g.fillStyle = '#8a3a08';
     const tebal = Math.round(u * 0.55);
-    for (const k of kotak) if (k.y !== -1) g.fillRect(Math.round(k.i * u + k.x + tebal * 0.5), Math.round(atas + k.j * u + k.y + tebal), u, u);
+    for (const k of kotak) if (k.y !== -1) g.fillRect(Math.round(k.i * u + k.x + tebal * 0.5), Math.round(atas + k.j * u + k.y + ombak(k) + tebal), u, u);
     for (const k of kotak) if (k.y !== -1) {
       const jauh = Math.abs(k.i + k.j * 0.7 - sapu);
-      ubin(Math.round(k.i * u + k.x), Math.round(atas + k.j * u + k.y), u, diam ? 0 : Math.max(0, 1 - jauh / 2.4));
+      ubin(Math.round(k.i * u + k.x), Math.round(atas + k.j * u + k.y + ombak(k)), diam ? 0 : Math.max(0, 1 - jauh / 2.4));
     }
   }
 

@@ -1,17 +1,17 @@
 # zahranrizqi
 
-Website personal Zahran Rizqi, tempat kenalan lebih dekat denganku. Bentuknya vending machine retro di jalanan malam Jepang: pencet satu kaleng, keluar satu cerita.
+Website personal Zahran Rizqi, tempat kenalan lebih dekat denganku. Bentuknya vending machine 3D di jalanan senja Jepang: pencet satu kaleng, keluar satu cerita.
 
 ## Mau ganti isi?
 
 - **Cerita dan link sosmed:** `index.html`.
-- **Warna, ukuran, dan tata letak:** `gaya.css`. Warna kotak tiap cerita ada di `--a` dalam `index.html`.
-- **Nama, warna, dan gambar kaleng:** `kaleng.js`.
-- **Jalanan dan mesinnya:** `jalanan.js`.
-- **Karakter dan latar tiap cerita:** `gambar.js`.
+- **Warna kotak tiap cerita:** `--latar` di `index.html`.
+- **Nama, warna, dan gambar kaleng:** `label.js`.
+- **Latar bergerak tiap cerita:** `adegan.js`. Pengaturan geraknya ada di `gaya.css`.
 - **Tulisan ZAHRAN dari kotak-kotak:** `judul.js`.
-- **Gerak, pencetan, putaran kaleng, dan suara:** `mesin.js`.
+- **Mesin dan kaleng 3D:** `mesin3d.js`.
+- **Tombol buka kaleng dan suara:** `halaman.js`.
 
-Tidak ada proses build atau pustaka tambahan. Untuk melihatnya di laptop, jalankan `python3 -m http.server` di folder ini, lalu buka `http://localhost:8000`.
+Tidak ada proses build. Untuk melihatnya di laptop, jalankan `python3 -m http.server` di folder ini, lalu buka `http://localhost:8000`.
 
-Semua gambar dibuat dengan kode. Font: Jersey 10, Jersey 20, dan potongan DotGothic16 dari Google Fonts (lisensi SIL Open Font License). Potongan DotGothic16 hanya berisi huruf Jepang yang dipakai, jadi huruf Jepang baru perlu ditambahkan ke file font-nya.
+`pustaka/three.js` adalah potongan Three.js 0.180.0 (lisensi MIT), hanya bagian yang dipakai. Font: Dela Gothic One dan Zen Kaku Gothic New dari Google Fonts (lisensi SIL Open Font License).
