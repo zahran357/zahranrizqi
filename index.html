@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahran Rizqi</title>
+<meta name="description" content="Halo, aku Zahran! Pencet satu kaleng, keluar satu cerita tentang aku.">
+<meta name="theme-color" content="#13264d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Zahran Rizqi">
+<meta property="og:description" content="Pencet satu kaleng, keluar satu cerita tentang aku.">
+<meta property="og:url" content="https://zahranrizqi.vercel.app/">
+<meta property="og:image" content="https://zahranrizqi.vercel.app/gambar-bagikan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<div class="latar" aria-hidden="true"></div>
+<canvas id="panggung" aria-hidden="true"></canvas>
+
+<header class="kepala">
+  <a href="#mesin">Zahran Rizqi</a>
+  <a href="#kontak">Sapa aku</a>
+</header>
+
+<main>
+
+<section id="mesin" class="awal" style="--latar:#13264d">
+  <div class="sapa">
+    <h1><span class="halo">Halo, aku</span> <span class="nama"><canvas id="judul" aria-hidden="true"></canvas><span class="teks">Zahran</span></span></h1>
+    <p>Aku ceria, murah senyum, dan suka bantu orang. Tapi aku juga suka banget sendirian wkwkwk.</p>
+    <p class="aksi"><button type="button" id="acak" class="tombol utama">Kaleng acak</button> <button type="button" id="suara" class="tombol sepi" aria-pressed="false">Suara mati</button></p>
+    <!-- Tulisan di sini juga jadi nama kaleng di mesin -->
+    <nav aria-label="Pilih kaleng cerita">
+      <a href="#belok" style="--k:#ffce2e">Belok</a>
+      <a href="#sendirian" style="--k:#ff9d3c">Sendirian</a>
+      <a href="#bengong" style="--k:#ff9fc6">Bengong</a>
+      <a href="#rexybraw" style="--k:#2ad0c0">Rexybraw</a>
+      <a href="#sekarang" style="--k:#fff3df">Sekarang</a>
+      <a href="#jepang" style="--k:#ffffff">Jepang</a>
+    </nav>
+  </div>
+  <!-- Tulisan di mesin 3D: papan nama, layar kecil, layar setelah dipencet, dan tulisan kecil di kaleng -->
+  <div class="tempat-mesin" id="tempat-mesin" data-papan="Zahran" data-layar="Pencet satu kaleng" data-dipencet="Makasih!" data-kaleng-atas="Zahran Rizqi" data-kaleng-bawah="Isi bersih: 1 cerita"><p class="petunjuk">Pencet kalengnya</p></div>
+</section>
+
+<section id="belok" class="bab" style="--latar:#0f5a3a">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Dua kali rencanaku belok</h2>
+    <p>Kelas 9 SMP, rencanaku jelas: masuk SMA, soalnya aku suka matematika. Ternyata kandas. Aku malah masuk SMK, jurusan bisnis retail, yang sama sekali nggak ada di rencana.</p>
+    <p>Tapi justru di situ aku ketemu jati diri. Aku ternyata emang suka berbisnis, jualan, dan menghasilkan uang.</p>
+    <p>Waktu SMK aku selalu bilang ke teman-teman: aku nggak mau langsung kerja, harus langsung kuliah. Aku coba SNBP, SNBT, sampai mandiri. Nggak ada yang tembus. Aku udah lakuin yang terbaik, tapi Tuhan punya rencana lain.</p>
+    <p>Jadi sekarang aku kerja dulu, dan aku bersyukur. Aku jadi tahu susahnya nyari duit, dan bangga karena bisa memenuhi kebutuhan hidupku sendiri.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Kuliahnya masih aku kejar. Sarjana, terus amin amin magister, sampai doktor. Aku pengen bikin orang tua bangga dan bisa bantu banyak orang.</p>
+  </div>
+</section>
+
+<section id="sendirian" class="bab balik" style="--latar:#3d1020">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Aku suka sendirian</h2>
+    <p>Ke mall sendiri, nonton sendiri. Yang paling aku ingat waktu nonton Dune: Part Three di IMAX Mall Kelapa Gading. Aku pilih di sana karena layarnya guede banget.</p>
+    <p>Sampai mallnya, aku bingung banget masuknya lewat mana. Berkat analisis aku, berhasil juga wkwkwk. Terus nanya satpam bioskopnya di mana, ambil popcorn, dan langsung duduk manis.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Film favoritku justru Drawing Closer. Iya, yang bikin cerita horor ini film favoritnya itu.</p>
+  </div>
+</section>
+
+<section id="bengong" class="bab" style="--latar:#46208c">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Kalau aku bengong, tenang</h2>
+    <p>Aku nggak ngelamun. Aku lagi ngerangkai animasi di kepala, lengkap sama scene-nya.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Kadang yang aku bayangin itu sudut pandang orang lain ke aku. Intinya gitu deh wkwkwk.</p>
+  </div>
+</section>
+
+<section id="rexybraw" class="bab balik" style="--latar:#073238">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Kenalin, Rexybraw</h2>
+    <p>Namanya lahir waktu aku mau mulai main Growtopia. Aku butuh username, terus entah kenapa tiba-tiba kepikiran aja: rexybraw.</p>
+    <p>Sekarang itu nama yang aku pakai di Roblox dan buat konten. Aku lagi bikin series cerita horor.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Kenapa horor? Soalnya menurutku peminatnya di Indonesia lumayan tinggi wkwkwk.</p>
+    <p><a class="tombol" href="https://www.tiktok.com/@rexybraw" target="_blank" rel="noopener">Tonton di TikTok</a></p>
+  </div>
+</section>
+
+<section id="sekarang" class="bab" style="--latar:#6b1f38">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Sekarang lagi ngapain?</h2>
+    <dl>
+      <dt>Kerja</dt><dd>Di distributor laptop. Kebanyakan yang aku tahu soal laptop dan teknologi, aku belajar dari sana.</dd>
+      <dt>Ngulik AI</dt><dd>Buat bantu aku bikin series cerita horor. Aku emang suka nyobain hal baru.</dd>
+      <dt>Ngejar kuliah</dt><dd>Belum selesai, jadi belum aku coret.</dd>
+    </dl>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Aku juga suka angkat beban dan lari. Salah satu cita-citaku memang simpel: sehat.</p>
+  </div>
+</section>
+
+<section id="jepang" class="bab balik" style="--latar:#a3264a">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Kenapa aku suka Jepang</h2>
+    <p>Budayanya kelihatan sopan. Orang-orangnya humble, menghargai sesama, dan saling tolong-menolong.</p>
+    <p>Aku juga suka suasananya: sakura, salju, Gunung Fuji, Tokyo.</p>
+    <button type="button" class="buka" aria-expanded="false">Buka kalengnya</button>
+    <p class="isi" hidden>Ramen atau sushi? Dua-duanya. Jangan suruh aku milih.</p>
+  </div>
+</section>
+
+<section id="kontak" class="bab akhir" data-kaleng="Senyum" style="--latar:#b4361a">
+  <div class="tempat"><div></div></div>
+  <div class="cerita">
+    <h2>Kembaliannya senyum.</h2>
+    <p>Semoga habis dari sini kamu senang, ketawa, dan semangat lagi. Kalau rencanamu lagi belok, aku juga pernah. Dua kali malah wkwkwk.</p>
+    <p class="sosmed">
+      <a class="tombol" href="https://www.tiktok.com/@rexybraw" target="_blank" rel="noopener">TikTok</a>
+      <a class="tombol" href="https://www.instagram.com/rexybraw/" target="_blank" rel="noopener">Instagram</a>
+      <a class="tombol" href="https://www.roblox.com/share?code=de1b12f90ac8bf45a9a353040eecd5c7&amp;type=Profile" target="_blank" rel="noopener">Roblox</a>
+    </p>
+    <p><a class="ulang" href="#mesin">Balik ke mesin</a></p>
+  </div>
+</section>
+
+</main>
+<script src="halaman.js" type="module"></script>
+</body>
+</html>
