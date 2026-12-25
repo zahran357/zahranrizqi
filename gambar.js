@@ -7,9 +7,9 @@ export const acak = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
 // ---------- Kuas ----------
 let g;
 export const pakai = (konteks) => { g = konteks; };
-const kotak = (x, y, w, h, warna) => { g.fillStyle = warna; g.fillRect(lantai(x), lantai(y), lantai(w), lantai(h)); };
+export const kotak = (x, y, w, h, warna) => { g.fillStyle = warna; g.fillRect(lantai(x), lantai(y), lantai(w), lantai(h)); };
 
-function bulat(x, y, r, warna, potong = 1) {
+export function bulat(x, y, r, warna, potong = 1) {
   g.fillStyle = warna;
   for (let j = -r; j < r; j += potong) {
     const l = lantai(Math.sqrt(r * r - (j + potong / 2) ** 2) / potong) * potong;
@@ -17,7 +17,7 @@ function bulat(x, y, r, warna, potong = 1) {
   }
 }
 
-function gambarPola(pola, warna, x, y, balik = false) {
+export function gambarPola(pola, warna, x, y, balik = false) {
   x = lantai(x); y = lantai(y);
   pola.forEach((baris, j) => {
     for (let i = 0; i < baris.length; i++) {
@@ -29,10 +29,10 @@ function gambarPola(pola, warna, x, y, balik = false) {
 
 // Huruf 3x5 untuk papan di dalam dunia
 const HURUF = {
-  A: '757755', B: '656656', D: '655556', E: '746447', G: '745557', H: '557755', I: '722227', K: '556655', L: '444447',
-  M: '577555', N: '677555', O: '755557', P: '757444', R: '656655', S: '747117', T: '722222', U: '555557', '!': '222202', ' ': '000000',
+  A: '757755', B: '656656', C: '744447', D: '655556', E: '746447', G: '745557', H: '557755', I: '722227', K: '556655', L: '444447',
+  M: '577555', N: '755555', O: '755557', P: '757444', R: '656655', S: '747117', T: '722222', U: '555557', J: '711157', W: '555775', X: '552255', Y: '557222', Z: '712447', '!': '222202', '.': '000002', ' ': '000000',
 };
-function tulis(teks, x, y, warna) {
+export function tulis(teks, x, y, warna) {
   [...teks].forEach((h, k) => [...(HURUF[h] ?? '000000')].forEach((b, j) => {
     for (let i = 0; i < 3; i++) if (+b & (4 >> i)) kotak(x + k * 4 + i, y + j, 1, 1, warna);
   }));
@@ -77,23 +77,9 @@ export function karakter(x, y, { langkah = 0, balik = false, udara = false, kedi
   if (rexy) gambarPola(MAHKOTA, { Y: '#ffd83a', O: '#e58a00', R: '#e23b3b' }, x + (balik ? 2 : 3), y - 3 + naik, balik);
 }
 
-// Blok cerita di atas kepala
-const BINTANG = ['...Y...', '...Y...', 'YYYYYYY', '.YYYYY.', '..YYY..', '.YY.YY.', '.Y...Y.'];
-export function bintang(x, y, warna = '#fff3a8') { gambarPola(BINTANG, { Y: warna }, x - 3, y - 3); }
-export function blok(x, y, kosong) {
-  x = lantai(x) - 7; y = lantai(y) - 7;
-  kotak(x, y, 14, 14, '#2a1606');
-  kotak(x + 1, y + 1, 12, 12, kosong ? '#8a6238' : '#ffc414');
-  kotak(x + 1, y + 1, 12, 1, kosong ? '#b08654' : '#fff09a');
-  kotak(x + 1, y + 1, 1, 12, kosong ? '#b08654' : '#fff09a');
-  kotak(x + 1, y + 12, 12, 1, kosong ? '#5d3f20' : '#e07f00');
-  kotak(x + 12, y + 1, 1, 12, kosong ? '#5d3f20' : '#e07f00');
-  if (!kosong) bintang(x + 7, y + 7, '#7a3b00');
-}
-
 // ---------- Benda berulang ----------
 const simpanan = new Map();
-function langit(W, H, warna) {
+export function langit(W, H, warna) {
   const kunci = W + 'x' + H + warna.join();
   let k = simpanan.get(kunci);
   if (!k) {
@@ -111,7 +97,7 @@ function langit(W, H, warna) {
   g.drawImage(k, 0, 0);
 }
 
-function bukit(W, dasar, cam, tinggi, warna, terang, benih, langkah = 4) {
+export function bukit(W, dasar, cam, tinggi, warna, terang, benih, langkah = 4) {
   const awal = lantai(cam / langkah);
   for (let k = awal - 1; k * langkah - cam < W; k++) {
     const n = Math.sin(k * 0.13 + benih) * 0.5 + Math.sin(k * 0.057 + benih * 2) * 0.5;
@@ -145,7 +131,7 @@ function barisAwan(W, cam, t, y, jarak, warna, bayang) {
   const geser = cam * 0.25 + t * 4;
   for (let k = lantai(geser / jarak) - 1; k * jarak - geser < W; k++) awan(k * jarak - geser, y + acak(k) * 22, 20 + acak(k + 9) * 16, warna, bayang);
 }
-function taburBintang(W, H, cam, t, warna = '#fff6d0') {
+export function taburBintang(W, H, cam, t, warna = '#fff6d0') {
   for (let k = 0; k < 46; k++) {
     const x = (((acak(k) * W * 1.3 - cam * (0.05 + acak(k + 5) * 0.12)) % W) + W) % W;
     if (acak(k + lantai(t * 1.6 + k)) > 0.12) kotak(x, acak(k + 70) * H * 0.72, acak(k + 3) > 0.85 ? 2 : 1, acak(k + 3) > 0.85 ? 2 : 1, warna);
@@ -155,20 +141,12 @@ function pohon(x, y, daun, gelap, batang = '#7a4a24') {
   kotak(x - 2, y - 16, 4, 16, batang);
   bulat(x, y - 24, 12, gelap, 2); bulat(x - 2, y - 26, 10, daun, 2);
 }
-const ulang = (W, cam, jarak, gambar) => {
+export const ulang = (W, cam, jarak, gambar) => {
   for (let k = lantai(cam / jarak) - 1; k * jarak - cam < W + jarak; k++) gambar(lantai(k * jarak - cam), k);
 };
 
 // ---------- Level ----------
 // Setiap level menerima: W,H ukuran layar kecil; gy tinggi tanah; px letak karakter; cam geser dunia; t detik.
-const awalan = ({ W, H, gy, cam, t }) => {
-  kotak(0, 0, W, H, '#0b0806');
-  taburBintang(W, H, cam, t);
-  bukit(W, gy, cam * 0.2, 44, '#2a1805', '#4a2b06', 1, 8);
-  bukit(W, gy, cam * 0.45, 24, '#573203', '#8a5204', 4, 8);
-  tanah(W, H, gy, cam, { atas: '#ffc414', terang: '#fff09a', isi: '#d87800', garis: '#9b4d00' });
-};
-
 const belok = ({ W, H, gy, px, cam, t }) => {
   langit(W, H, ['#3fa9f5', '#62bdf8', '#8fd3fb', '#c4ebfd']);
   bulat(px + 30 - cam * 0.05, H * 0.24, 10, '#fff3a8', 2);
@@ -322,7 +300,7 @@ const jepang = ({ W, H, gy, px, cam, t }) => {
 const tamat = ({ W, H, gy, px, cam, t, penuh }) => {
   langit(W, H, ['#ff8a1f', '#ffa92e', '#ffc93f', '#ffe27a', '#fff3b8']);
   // Matahari senyum
-  const mx = px + (W > 200 ? -22 : -26) - cam * 0.1, my = H * 0.4 + lantai(Math.sin(t * 1.5) * 2), r = 20;
+  const mx = px + 0 - cam * 0.1, my = H * 0.4 + lantai(Math.sin(t * 1.5) * 2), r = 20;
   for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + lantai(t * 3) * 0.09; kotak(mx + Math.cos(a) * 28 - 2, my + Math.sin(a) * 28 - 2, 5, 5, '#fff9d8'); }
   bulat(mx, my, r, '#fffbe0', 2); bulat(mx, my, r - 3, '#ffe45c', 2);
   const kedip = lantai(t * 2) % 9 === 0;
@@ -337,11 +315,49 @@ const tamat = ({ W, H, gy, px, cam, t, penuh }) => {
     for (let k = 0; k < 12; k++) if (u < 0.85) { const a = (k / 12) * 6.283; kotak(x + Math.cos(a) * u * 24, y + Math.sin(a) * u * 24 + u * u * 8, u < 0.5 ? 3 : 2, u < 0.5 ? 3 : 2, ['#e0322e', '#23a9b7', '#ffffff', '#c23ab0'][b % 4]); }
   }
   tanah(W, H, gy, cam, { atas: '#ffc414', terang: '#fff09a', isi: '#d87800', garis: '#9b4d00' });
-  // Bendera
-  const s = px + 97 - cam; // sampai di tiang tepat waktu halaman habis
-  kotak(s - 5, gy - 6, 14, 6, '#7a3b00'); kotak(s, gy - 66, 3, 60, '#ffffff'); kotak(s + 2, gy - 66, 1, 60, '#c98a3a'); kotak(s - 1, gy - 70, 5, 5, '#e0322e');
-  for (let i = 0; i < 22; i++) kotak(s + 3 + i, gy - 64 + lantai(Math.sin(t * 5 - i * 0.4) * 1.6), 1, 15, i % 8 < 4 ? '#e0322e' : '#c4201f');
-  bintang(s + 13, gy - 56 + lantai(Math.sin(t * 5 - 4) * 1.6), '#fff3a8');
+  // Kembalian: koin senyum berjatuhan
+  for (let k = 0; k < (penuh ? 26 : 12); k++) {
+    const y = ((acak(k) * gy + t * (34 + acak(k + 4) * 26)) % (gy + 12)) - 8, x = acak(k + 11) * W, l = Math.abs(lantai(Math.sin(t * 5 + k) * 4)) + 1;
+    kotak(x - l, y, l * 2, 8, '#a85a00'); kotak(x - l, y, l * 2 - 1, 7, '#ffd83a'); if (l > 3) { kotak(x - 2, y + 2, 1, 2, '#a85a00'); kotak(x + 1, y + 2, 1, 2, '#a85a00'); kotak(x - 1, y + 5, 2, 1, '#a85a00'); }
+  }
 };
 
-export const LEVEL = [awalan, belok, sendirian, bengong, rexybraw, sekarang, jepang, tamat];
+export const LEVEL = [null, belok, sendirian, bengong, rexybraw, sekarang, jepang, tamat];
+
+// Tali lampion yang bergoyang, benang merah gaya Jepang di semua layar
+export function lampion(W, y, t, warna = '#e2382f') {
+  ulang(W + 30, 0, 30, (x, k) => {
+    const turun = (i) => lantai(Math.sin(((i + 0.5) / 30) * Math.PI) * 4);
+    for (let i = 0; i < 30; i += 2) kotak(x + i, y + turun(i), 2, 1, '#1d1420');
+    const lx = x + 15 + lantai(Math.sin(t * 1.6 + k) * 1.5), ly = y + 5, putih = k % 2;
+    kotak(lx - 2, ly, 5, 1, '#1d1420');
+    kotak(lx - 4, ly + 2, 9, 7, putih ? '#fff0cf' : warna); kotak(lx - 3, ly + 1, 7, 9, putih ? '#fff0cf' : warna);
+    kotak(lx - 3, ly + 3, 2, 5, putih ? '#ffffff' : '#ff8a6b'); kotak(lx - 4, ly + 5, 9, 1, putih ? '#e8c48e' : '#a81f22');
+    kotak(lx - 2, ly + 10, 5, 1, '#1d1420'); kotak(lx, ly + 11, 1, 2 + (lantai(t * 3 + k) % 2), '#ffc414');
+  });
+}
+
+// Tulisan Jepang dari font piksel, dibuat tajam tanpa abu-abu di pinggirnya
+const jejak = new Map();
+export function kana(teks, x, y, warna, tegak = false) {
+  const kunci = teks + warna + tegak;
+  let k = jejak.get(kunci);
+  if (!k) {
+    const n = [...teks].length;
+    k = document.createElement('canvas'); k.width = tegak ? 16 : n * 16; k.height = tegak ? n * 16 : 16;
+    const c = k.getContext('2d', { willReadFrequently: true });
+    c.font = '16px "DotGothic16"'; c.textBaseline = 'alphabetic'; c.fillStyle = warna;
+    [...teks].forEach((h, i) => {
+      c.save(); c.translate(tegak ? 0 : i * 16, tegak ? i * 16 : 0);
+      if (tegak && h === 'ー') { c.translate(16, 0); c.rotate(Math.PI / 2); } // garis panjang ikut tegak
+      c.fillText(h, 0, 14); c.restore();
+    });
+    const d = c.getImageData(0, 0, k.width, k.height);
+    for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 110 ? 255 : 0;
+    c.putImageData(d, 0, 0);
+    jejak.set(kunci, k);
+  }
+  g.drawImage(k, lantai(x), lantai(y));
+}
+export const potongLayar = (x, y, w, h, isi) => { g.save(); g.beginPath(); g.rect(lantai(x), lantai(y), w, h); g.clip(); isi(); g.restore(); };
+export const tempel = (...a) => g.drawImage(...a);
